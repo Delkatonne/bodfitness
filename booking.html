@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prendre rendez-vous - Bod Fitness</title>
+    <meta name="description" content="Prenez rendez-vous avec votre coach sportif à Cotonou. Remplissez le formulaire et recevez une confirmation par WhatsApp.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="medias/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="médias/images/logo.png.jpg" alt="Bod Fitness Logo" class="logo-img">
+                <span class="logo-text">
+                    <strong style="color: black;">Bod</strong> <strong>Fitness</strong>
+                </span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="booking.html" class="active">Prendre RDV</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <section class="page-title">
+        <div class="container">
+            <h1>Prendre un rendez-vous</h1>
+            <p>Remplissez le formulaire et recevez une confirmation rapide</p>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-page">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-form-container animate-card">
+                    <div id="formAlert" class="alert alert-warning">
+                        <i class="fas fa-info-circle"></i> Après avoir cliqué sur "Envoyer", vous serez redirigé vers WhatsApp pour finaliser la prise de rendez-vous.
+                    </div>
+                    
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Prénom *</label>
+                                <input type="text" id="firstName" name="firstName" required
+                                       pattern="[A-Za-zÀ-ÿ\s\-']+"
+                                       title="Veuillez n'utiliser que des lettres, espaces, tirets et apostrophes"
+                                       oninput="formatFirstName(this)">
+                                <small class="name-hint">Lettres uniquement</small>
+                                <div id="firstNameError" class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Nom *</label>
+                                <input type="text" id="lastName" name="lastName" required 
+                                       pattern="[A-Za-zÀ-ÿ\s\-']+"
+                                       title="Veuillez n'utiliser que des lettres, espaces, tirets et apostrophes"
+                                       oninput="formatLastName(this)">
+                                <small class="name-hint">Lettres uniquement</small>
+                                <div id="lastNameError" class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required 
+                                   pattern="[a-zA-Z0-9._%+-]+@(mail\.com|gmail\.com|yahoo\.fr)"
+                                   title="Veuillez utiliser une adresse @mail.com, @gmail.com ou @yahoo.fr"
+                                   oninput="validateEmailDomain(this)">
+                            <small class="email-hint">Format accepté : @mail.com, @gmail.com ou @yahoo.fr</small>
+                            <div id="emailError" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Téléphone *</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   pattern="[0-9]{10}" 
+                                   maxlength="10"
+                                   title="Veuillez entrer 10 chiffres sans espaces ni caractères spéciaux"
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            <small class="phone-hint">Format: 0197521478 (10 chiffres)</small>
+                            <div id="phoneError" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="serviceType">Type de service *</label>
+                                <select id="serviceType" name="serviceType" required>
+                                    <option value="">Sélectionner</option>
+                                    <option value="coaching-personnel">Coaching personnel</option>
+                                    <option value="coaching-groupe">Coaching en groupe</option>
+                                    <option value="consultation-nutrition">Consultation nutritionnelle</option>
+                                    <option value="seance-decouverte">Séance découverte</option>
+                                    <option value="cardio">Cardio</option>
+                                    <option value="cours-de-boxe">Cours de Boxe</option>
+                                    <option value="TRX">TRX</option>
+                                    <option value="Cours-Aquatique">Cours Aquatique</option>
+                                    <option value="Cardio-crcuit">Cardio circuit</option>
+                                    <option value="Body-Borne">Body Borne</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sessionDate">Date souhaitée *</label>
+                                <input type="date" id="sessionDate" name="sessionDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message (objectifs, contraintes, etc.)</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Décrivez vos objectifs, votre niveau actuel, et toute information utile..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Envoyer la demande via WhatsApp
+                        </button>
+                        
+                        <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--gray);">
+                            <i class="fas fa-info-circle"></i> Vous serez redirigé vers WhatsApp pour envoyer votre demande
+                        </p>
+                    </form>
+                </div>
+                
+                <div class="booking-info">
+                    <div class="info-card animate-card">
+                        <h3><i class="fas fa-clock"></i> Horaires d'ouverture</h3>
+                        <p>Lundi - Vendredi: 6h - 22h</p>
+                        <p>Samedi: 8h - 20h</p>
+                    </div>
+                    
+                    <div class="info-card animate-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Localisation</h3>
+                        <p>Cotonou, Bénin</p>
+                    </div>
+                    
+                    <div class="info-card animate-card">
+                        <h3><i class="fas fa-phone"></i> Contact direct</h3>
+                        <p>Téléphone: +229 01 61 03 15 38</p>
+                        <p>Email: agbebodounrin@gmail.com</p>
+                        <p>Réponse sous 24h maximum</p>
+                    </div>
+                    
+                    <div class="info-card animate-card">
+                        <h3><i class="fab fa-whatsapp"></i> Prise de RDV WhatsApp</h3>
+                        <p>1. Remplissez le formulaire</p>
+                        <p>2. Cliquez sur "Envoyer"</p>
+                        <p>3. Vous serez redirigé vers WhatsApp</p>
+                        <p>4. Envoyez le message préparé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BodFitness</h3>
+                    <p>Votre coach sportif personnel pour atteindre vos objectifs de remise en forme et améliorer votre santé.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100063792163982"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/+22961031538" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <a href="index.html">Accueil</a>
+                    <a href="services.html">Services</a>
+                    <a href="about.html">À propos</a>
+                    <a href="booking.html">Prendre RDV</a>
+                    <a href="testimonials.html">Témoignages</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Cotonou, Bénin</p>
+                    <p><a href="tel:+2290161031538"><i class="fas fa-phone"></i> +229 01 61 03 15 38</a></p>
+                    <p><a href="mailto:agbebodounrin@gmail.com"><i class="fas fa-envelope"></i> agbebodounrin@gmail.com</a></p>
+                    <p><a href="https://wa.me/+22961031538"><i class="fab fa-whatsapp"></i> WhatsApp</a></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 BodFitness - Tous droits réservés | Design & développement par Aaron Delkatonne</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/22961031538" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp whatsapp-float-icon"></i>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
